@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap');
+
+body {
+    background: #f7f9fc;
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.wrap {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.search {
+    display: flex;
+    margin-bottom: 30px;
+}
+
+.searchTerm {
+    flex: 1;
+    border: 2px solid #00B4CC;
+    border-right: none;
+    padding: 10px 15px;
+    border-radius: 8px 0 0 8px;
+    font-size: 16px;
+    outline: none;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.searchTerm:focus {
+    border-color: #007a99;
+}
+
+.searchButton {
+    border: 2px solid #00B4CC;
+    background: #00B4CC;
+    color: #fff;
+    padding: 0 20px;
+    font-size: 18px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.searchButton:hover {
+    background: #007a99;
+    border-color: #007a99;
+}
+
+h2 {
+    color: #007a99;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #333;
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.result-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f0f7fb;
+    border-radius: 8px;
+    border-left: 4px solid #00B4CC;
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+   <div class="search">
+     <form action="word">
+      <input type="text" name="search" class="searchTerm" placeholder="Input Your Word Here">
+      <button type="submit" class="searchButton">
+        <i class="fa fa-search"></i>
+     </button>
+    </form>
+   </div>
+
+   <h2>Results for "{{ word }}"</h2>
+
+   <div class="result-section">
+       <h3>Meaning:</h3>
+       <ul>
+       {% for m in meaning_list %}
+           <li>{{ m }}</li>
+       {% endfor %}
+       </ul>
+
+       <h3>Synonyms: {{ synonyms|join:", " }}</h3>
+       <h3>Antonyms: {{ antonyms|join:", " }}</h3>
+   </div>
+</div>
+</body>
+</html>
